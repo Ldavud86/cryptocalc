@@ -1,0 +1,1212 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calculadora de Órdenes</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #111827;
+
+            color: white;
+
+            margin: 0;
+
+            padding: 25px;
+        }
+
+
+        .contenedor {
+
+            max-width: 1200px;
+
+            margin: auto;
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =====================================================
+           PANEL DE CONFIGURACIÓN
+           ===================================================== */
+
+        .panel {
+
+            background: #1f2937;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .panel h2 {
+
+            margin-top: 0;
+
+            margin-bottom: 20px;
+        }
+
+
+        .formulario {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+
+            gap: 15px;
+        }
+
+
+        .campo {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+
+        .campo label {
+
+            color: #9ca3af;
+
+            font-size: 14px;
+        }
+
+
+        .campo input,
+        .campo select {
+
+            padding: 11px;
+
+            border-radius: 7px;
+
+            border: 1px solid #4b5563;
+
+            background: #111827;
+
+            color: white;
+
+            font-size: 16px;
+        }
+
+
+        .campo input:focus,
+        .campo select:focus {
+
+            outline: none;
+
+            border-color: #60a5fa;
+        }
+
+
+        .botones {
+
+            margin-top: 20px;
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+
+        button {
+
+            padding: 12px 20px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            color: white;
+
+            font-size: 15px;
+
+            cursor: pointer;
+        }
+
+
+        .btn-calcular {
+
+            background: #2563eb;
+        }
+
+
+        .btn-calcular:hover {
+
+            background: #1d4ed8;
+        }
+
+
+        .btn-actualizar {
+
+            background: #374151;
+        }
+
+
+        .btn-actualizar:hover {
+
+            background: #4b5563;
+        }
+
+
+        /* =====================================================
+           PRECIO ACTUAL
+           ===================================================== */
+
+        .precios {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .precio {
+
+            background: #1f2937;
+
+            border-radius: 10px;
+
+            padding: 18px;
+
+            text-align: center;
+        }
+
+
+        .precio .titulo {
+
+            color: #9ca3af;
+
+            font-size: 14px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .precio .valor {
+
+            font-size: 22px;
+
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+           RESUMEN
+           ===================================================== */
+
+        .resumen {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .tarjeta {
+
+            background: #1f2937;
+
+            padding: 18px;
+
+            border-radius: 10px;
+
+            text-align: center;
+        }
+
+
+        .tarjeta .titulo {
+
+            color: #9ca3af;
+
+            font-size: 14px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .tarjeta .valor {
+
+            font-size: 22px;
+
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+           MENSAJES
+           ===================================================== */
+
+        .mensaje {
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+
+            display: none;
+        }
+
+
+        .mensaje.error {
+
+            background: #7f1d1d;
+
+            display: block;
+        }
+
+
+        .mensaje.ok {
+
+            background: #14532d;
+
+            display: block;
+        }
+
+
+        /* =====================================================
+           TABLA
+           ===================================================== */
+
+        .tabla-contenedor {
+
+            background: #1f2937;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            overflow-x: auto;
+        }
+
+
+        .tabla-contenedor h2 {
+
+            margin-top: 0;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 850px;
+        }
+
+
+        th {
+
+            background: #111827;
+
+            color: #9ca3af;
+
+            padding: 12px;
+
+            text-align: right;
+
+            font-size: 14px;
+        }
+
+
+        th:first-child {
+
+            text-align: center;
+        }
+
+
+        td {
+
+            padding: 12px;
+
+            border-top: 1px solid #374151;
+
+            text-align: right;
+        }
+
+
+        td:first-child {
+
+            text-align: center;
+
+            font-weight: bold;
+        }
+
+
+        tr:hover {
+
+            background: #273449;
+        }
+
+
+        .compra {
+
+            color: #60a5fa;
+
+            font-weight: bold;
+        }
+
+
+        .objetivo {
+
+            color: #4ade80;
+
+            font-weight: bold;
+        }
+
+
+        .ganancia {
+
+            color: #4ade80;
+
+            font-weight: bold;
+        }
+
+
+        .advertencia {
+
+            background: #78350f;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            margin-top: 20px;
+
+            display: none;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+
+        @media (max-width: 600px) {
+
+            body {
+
+                padding: 12px;
+            }
+
+            h1 {
+
+                font-size: 25px;
+            }
+
+            .panel {
+
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="contenedor">
+
+
+    <h1>💰 Calculadora de Órdenes</h1>
+
+
+    <!-- =====================================================
+         CONFIGURACIÓN
+         ===================================================== -->
+
+    <div class="panel">
+
+        <h2>⚙️ Configuración</h2>
+
+
+        <div class="formulario">
+
+
+            <div class="campo">
+
+                <label for="moneda">
+                    Moneda
+                </label>
+
+                <select id="moneda">
+
+                    {% for moneda, datos in monedas.items() %}
+
+                    <option value="{{ moneda }}">
+
+                        {{ datos.icono }} {{ moneda }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="capital_total">
+                    Capital total (USDT)
+                </label>
+
+                <input
+                    type="number"
+                    id="capital_total"
+                    value="1000"
+                    min="1"
+                    step="1"
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="capital_nivel">
+                    Capital por ventana (USDT)
+                </label>
+
+                <input
+                    type="number"
+                    id="capital_nivel"
+                    value="50"
+                    min="1"
+                    step="1"
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="distancia">
+                    Distancia entre niveles (%)
+                </label>
+
+                <input
+                    type="number"
+                    id="distancia"
+                    value="2"
+                    min="0.01"
+                    step="0.01"
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="comision">
+                    Comisión (%)
+                </label>
+
+                <input
+                    type="number"
+                    id="comision"
+                    value="0.1"
+                    min="0"
+                    step="0.01"
+                >
+
+            </div>
+
+
+        </div>
+
+
+        <div class="botones">
+
+            <button
+                class="btn-calcular"
+                onclick="calcularOrdenes()"
+            >
+
+                🧮 Calcular órdenes
+
+            </button>
+
+
+            <button
+                class="btn-actualizar"
+                onclick="actualizarPrecio()"
+            >
+
+                🔄 Actualizar precio
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PRECIO ACTUAL
+         ===================================================== -->
+
+    <div class="precios">
+
+
+        <div class="precio">
+
+            <div class="titulo">
+                🟢 BID Binance
+            </div>
+
+            <div
+                class="valor"
+                id="bid"
+            >
+                ---
+            </div>
+
+        </div>
+
+
+        <div class="precio">
+
+            <div class="titulo">
+                🔴 ASK Binance
+            </div>
+
+            <div
+                class="valor"
+                id="ask"
+            >
+                ---
+            </div>
+
+        </div>
+
+
+        <div class="precio">
+
+            <div class="titulo">
+                🔵 CoinGecko
+            </div>
+
+            <div
+                class="valor"
+                id="coingecko"
+            >
+                ---
+            </div>
+
+        </div>
+
+
+        <div class="precio">
+
+            <div class="titulo">
+                📏 Spread
+            </div>
+
+            <div
+                class="valor"
+                id="spread"
+            >
+                ---
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         MENSAJE
+         ===================================================== -->
+
+    <div
+        id="mensaje"
+        class="mensaje"
+    ></div>
+
+
+    <!-- =====================================================
+         RESUMEN
+         ===================================================== -->
+
+    <div class="resumen">
+
+
+        <div class="tarjeta">
+
+            <div class="titulo">
+                📊 Cantidad de niveles
+            </div>
+
+            <div
+                class="valor"
+                id="cantidad-niveles"
+            >
+                ---
+            </div>
+
+        </div>
+
+
+        <div class="tarjeta">
+
+            <div class="titulo">
+                💰 Inversión utilizada
+            </div>
+
+            <div
+                class="valor"
+                id="inversion-total"
+            >
+                ---
+            </div>
+
+        </div>
+
+
+        <div class="tarjeta">
+
+            <div class="titulo">
+                💵 Capital sobrante
+            </div>
+
+            <div
+                class="valor"
+                id="capital-sobrante"
+            >
+                ---
+            </div>
+
+        </div>
+
+
+        <div class="tarjeta">
+
+            <div class="titulo">
+                📈 Ganancia estimada
+            </div>
+
+            <div
+                class="valor"
+                id="ganancia-total"
+            >
+                ---
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         ADVERTENCIA
+         ===================================================== -->
+
+    <div
+        id="advertencia"
+        class="advertencia"
+    ></div>
+
+
+    <!-- =====================================================
+         TABLA DE NIVELES
+         ===================================================== -->
+
+    <div class="tabla-contenedor">
+
+        <h2>📋 Órdenes programadas</h2>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Nivel</th>
+
+                    <th>Precio compra</th>
+
+                    <th>Objetivo venta</th>
+
+                    <th>Inversión</th>
+
+                    <th>Inversión acumulada</th>
+
+                    <th>Ganancia %</th>
+
+                    <th>Ganancia USDT</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="tabla-niveles">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+// ============================================================
+// FORMATO DE NÚMEROS
+// ============================================================
+
+function formatoNumero(numero, decimales = 2) {
+
+    if (numero === null || numero === undefined) {
+
+        return "---";
+    }
+
+    return Number(numero).toLocaleString(
+        "en-US",
+        {
+            minimumFractionDigits: decimales,
+            maximumFractionDigits: decimales
+        }
+    );
+}
+
+
+// ============================================================
+// OBTENER PRECIO
+// ============================================================
+
+async function actualizarPrecio() {
+
+    const moneda =
+        document.getElementById("moneda").value;
+
+
+    try {
+
+        const respuesta = await fetch(
+            `/api/precios/${moneda}`
+        );
+
+
+        const datos =
+            await respuesta.json();
+
+
+        if (!datos.ok) {
+
+            mostrarMensaje(
+                datos.error,
+                true
+            );
+
+            return;
+        }
+
+
+        document.getElementById("bid").textContent =
+            formatoNumero(datos.bid, 8);
+
+
+        document.getElementById("ask").textContent =
+            formatoNumero(datos.ask, 8);
+
+
+        document.getElementById("coingecko").textContent =
+            formatoNumero(datos.coingecko, 8);
+
+
+        document.getElementById("spread").textContent =
+            datos.spread !== null
+                ? datos.spread.toFixed(4) + " %"
+                : "---";
+
+
+    }
+    catch (error) {
+
+        mostrarMensaje(
+            "No se pudo conectar con el servidor.",
+            true
+        );
+
+        console.log(error);
+    }
+}
+
+
+// ============================================================
+// CALCULAR ÓRDENES
+// ============================================================
+
+async function calcularOrdenes() {
+
+
+    const moneda =
+        document.getElementById("moneda").value;
+
+
+    const capitalTotal =
+        Number(
+            document.getElementById(
+                "capital_total"
+            ).value
+        );
+
+
+    const capitalNivel =
+        Number(
+            document.getElementById(
+                "capital_nivel"
+            ).value
+        );
+
+
+    const distancia =
+        Number(
+            document.getElementById(
+                "distancia"
+            ).value
+        );
+
+
+    const comision =
+        Number(
+            document.getElementById(
+                "comision"
+            ).value
+        );
+
+
+    const datosEnviar = {
+
+        moneda: moneda,
+
+        capital_total: capitalTotal,
+
+        capital_nivel: capitalNivel,
+
+        distancia: distancia,
+
+        comision: comision
+    };
+
+
+    try {
+
+
+        const respuesta = await fetch(
+            "/api/calcular",
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify(datosEnviar)
+            }
+        );
+
+
+        const datos =
+            await respuesta.json();
+
+
+        if (!datos.ok) {
+
+            mostrarMensaje(
+                datos.error,
+                true
+            );
+
+            return;
+        }
+
+
+        // ----------------------------------------------------
+        // PRECIO
+        // ----------------------------------------------------
+
+        document.getElementById("bid").textContent =
+            formatoNumero(datos.bid, 8);
+
+
+        document.getElementById("ask").textContent =
+            formatoNumero(datos.ask, 8);
+
+
+        // ----------------------------------------------------
+        // RESUMEN
+        // ----------------------------------------------------
+
+        document.getElementById(
+            "cantidad-niveles"
+        ).textContent =
+            datos.cantidad_niveles;
+
+
+        document.getElementById(
+            "inversion-total"
+        ).textContent =
+            formatoNumero(
+                datos.inversion_total,
+                2
+            ) + " USDT";
+
+
+        document.getElementById(
+            "capital-sobrante"
+        ).textContent =
+            formatoNumero(
+                datos.capital_sobrante,
+                2
+            ) + " USDT";
+
+
+        document.getElementById(
+            "ganancia-total"
+        ).textContent =
+            formatoNumero(
+                datos.ganancia_total,
+                4
+            ) + " USDT";
+
+
+        // ----------------------------------------------------
+        // TABLA
+        // ----------------------------------------------------
+
+        const tabla =
+            document.getElementById(
+                "tabla-niveles"
+            );
+
+
+        tabla.innerHTML = "";
+
+
+        datos.niveles.forEach(
+            function(nivel) {
+
+
+                const fila =
+                    document.createElement("tr");
+
+
+                fila.innerHTML = `
+
+                    <td>
+                        ${nivel.nivel}
+                    </td>
+
+                    <td class="compra">
+                        ${formatoNumero(
+                            nivel.precio_compra,
+                            8
+                        )}
+                    </td>
+
+                    <td class="objetivo">
+                        ${formatoNumero(
+                            nivel.objetivo,
+                            8
+                        )}
+                    </td>
+
+                    <td>
+                        ${formatoNumero(
+                            nivel.inversion,
+                            2
+                        )}
+                    </td>
+
+                    <td>
+                        ${formatoNumero(
+                            nivel.inversion_acumulada,
+                            2
+                        )}
+                    </td>
+
+                    <td class="ganancia">
+                        ${formatoNumero(
+                            nivel.ganancia_neta_porcentaje,
+                            4
+                        )} %
+                    </td>
+
+                    <td class="ganancia">
+                        ${formatoNumero(
+                            nivel.ganancia_usdt,
+                            4
+                        )}
+                    </td>
+
+                `;
+
+
+                tabla.appendChild(fila);
+
+            }
+        );
+
+
+        // ----------------------------------------------------
+        // ADVERTENCIA
+        // ----------------------------------------------------
+
+        const advertencia =
+            document.getElementById(
+                "advertencia"
+            );
+
+
+        advertencia.style.display =
+            "none";
+
+
+        // ----------------------------------------------------
+        // MENSAJE OK
+        // ----------------------------------------------------
+
+        mostrarMensaje(
+            "Órdenes calculadas correctamente.",
+            false
+        );
+
+
+    }
+    catch (error) {
+
+        mostrarMensaje(
+            "Error al calcular las órdenes.",
+            true
+        );
+
+        console.log(error);
+    }
+
+}
+
+
+// ============================================================
+// MENSAJES
+// ============================================================
+
+function mostrarMensaje(texto, error) {
+
+
+    const elemento =
+        document.getElementById(
+            "mensaje"
+        );
+
+
+    elemento.textContent =
+        texto;
+
+
+    elemento.className =
+        error
+            ? "mensaje error"
+            : "mensaje ok";
+
+}
+
+
+// ============================================================
+// CAMBIO DE MONEDA
+// ============================================================
+
+document
+    .getElementById("moneda")
+    .addEventListener(
+        "change",
+        function() {
+
+            actualizarPrecio();
+
+        }
+    );
+
+
+// ============================================================
+// INICIO
+// ============================================================
+
+actualizarPrecio();
+
+
+// Actualización automática cada 15 segundos
+
+setInterval(
+    actualizarPrecio,
+    15000
+);
+
+
+</script>
+
+
+</body>
+
+</html>
+```
